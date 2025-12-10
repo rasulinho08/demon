@@ -1,0 +1,291 @@
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, 
+    #0a0a0a 0%, 
+    #1a0a0f 30%, 
+    #2d0a1f 50%,
+    #1a0a0f 70%,
+    #0a0a0a 100%);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.smoke-effect {
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  opacity: 0;
+  animation: smokeFlow 15s infinite;
+}
+
+.smoke-left {
+  left: -100%;
+  top: 0;
+  background: radial-gradient(ellipse at center, 
+    rgba(139, 0, 0, 0.3) 0%, 
+    transparent 70%);
+  animation-delay: 0s;
+}
+
+.smoke-right {
+  right: -100%;
+  top: 0;
+  background: radial-gradient(ellipse at center, 
+    rgba(197, 213, 228, 0.2) 0%, 
+    transparent 70%);
+  animation-delay: 7.5s;
+}
+
+.light-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent);
+  background-size: 200% 200%;
+  animation: shimmer 8s linear infinite;
+  opacity: 0.3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 1200px;
+  padding: 2rem;
+  opacity: 0;
+  animation: fadeIn 2s ease-out 0.5s forwards;
+}
+
+.demon-silhouette {
+  width: 200px;
+  height: 300px;
+  margin: 0 auto 3rem;
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+  background-image: url('/dyavol.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 0 60px rgba(139, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.silhouette-light,
+.silhouette-dark {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+}
+
+.silhouette-light {
+  left: 0;
+  background: linear-gradient(135deg, 
+    rgba(197, 213, 228, 0.8) 0%, 
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 100%);
+  clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 80%);
+  box-shadow: -20px 0 40px rgba(197, 213, 228, 0.6);
+}
+
+.silhouette-dark {
+  right: 0;
+  background: linear-gradient(225deg, 
+    rgba(139, 0, 0, 0.9) 0%, 
+    rgba(45, 10, 31, 0.7) 50%,
+    transparent 100%);
+  clip-path: polygon(0% 0%, 50% 0%, 50% 80%, 0% 100%);
+  box-shadow: 20px 0 40px rgba(139, 0, 0, 0.6);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.title-word {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  background: linear-gradient(135deg, 
+    #c5d5e4 0%, 
+    #8b0000 50%, 
+    #c5d5e4 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  text-shadow: 0 0 60px rgba(139, 0, 0, 0.8);
+}
+
+.title-subtitle {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: #c5d5e4;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.hero-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  color: #e8e8e8;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-button {
+  position: relative;
+  padding: 1.2rem 3rem;
+  font-size: 1.2rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, 
+    rgba(197, 213, 228, 0.1) 0%, 
+    rgba(139, 0, 0, 0.2) 100%);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-image: linear-gradient(135deg, #c5d5e4, #8b0000) 1;
+  color: #e8e8e8;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(139, 0, 0, 0.5);
+}
+
+.button-text {
+  position: relative;
+  z-index: 2;
+}
+
+.button-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(197, 213, 228, 0.4), 
+    transparent);
+  transition: left 0.5s;
+}
+
+.hero-button:hover .button-glow {
+  left: 100%;
+}
+
+.mountains-backdrop {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to top, 
+    rgba(10, 10, 10, 0.9) 0%,
+    transparent 100%);
+  clip-path: polygon(
+    0% 100%, 
+    0% 60%, 
+    10% 55%, 
+    15% 70%, 
+    25% 50%, 
+    35% 65%, 
+    45% 45%, 
+    55% 60%, 
+    65% 40%, 
+    75% 55%, 
+    85% 50%, 
+    90% 65%, 
+    100% 55%, 
+    100% 100%
+  );
+  z-index: 5;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+  width: 30px;
+  height: 50px;
+  border: 2px solid rgba(197, 213, 228, 0.6);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scroll-arrow::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: rgba(197, 213, 228, 0.8);
+  border-radius: 50%;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Animation states */
+.hero.visible .hero-content {
+  animation: fadeIn 2s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-quote {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .hero-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+  
+  .demon-silhouette {
+    width: 150px;
+    height: 225px;
+  }
+}
